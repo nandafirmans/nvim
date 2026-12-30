@@ -49,9 +49,9 @@ return {
 			vim.api.nvim_create_autocmd("FileType", {
 				group = vim.api.nvim_create_augroup("UserTreesitter", { clear = true }),
 				callback = function(args)
-					pcall(vim.treesitter.start, args.buf)
+					local started = pcall(vim.treesitter.start, args.buf)
 
-					if vim.bo[args.buf].filetype ~= "python" then
+					if started and vim.bo[args.buf].filetype ~= "python" then
 						vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 					end
 				end,

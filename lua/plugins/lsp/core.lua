@@ -42,7 +42,7 @@ return {
 						return
 					end
 
-					if client.name == "ts_ls" then
+					if client.name == "tsc" then
 						client.server_capabilities.documentFormattingProvider = false
 					end
 
@@ -64,12 +64,13 @@ return {
 					vim.lsp.enable(server_name)
 				end,
 			})
-		end,
-	},
-	{
-		"folke/neodev.nvim",
-		config = function()
-			require("neodev").setup()
+
+			-- TypeScript 7 native server; mason-lspconfig v1 does not know it.
+			if not require("mason-registry").is_installed("tsc") then
+				vim.cmd("MasonInstall tsc")
+			end
+			vim.lsp.config("tsc", { capabilities = lsp_util.capabilities })
+			vim.lsp.enable("tsc")
 		end,
 	},
 	{

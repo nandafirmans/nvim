@@ -18,14 +18,7 @@ return {
 					filter = {
 						event = "msg_show",
 						kind = "",
-						any = {
-							{ find = "nil" },
-							{ find = "written" },
-							{ find = "bufdelete" },
-							{ find = "SERVER_REQUEST_HANDLER_ERROR" },
-							{ find = "CursorMoved" },
-							{ find = "ModeChanged" },
-						},
+						find = "written",
 					},
 					opts = { skip = true },
 				},

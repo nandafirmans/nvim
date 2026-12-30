@@ -1,68 +1,59 @@
 local M = {}
 
-local ts_project_markers = {
-	"tsconfig.json",
-	"jsconfig.json",
-}
-
-local ts_fallback_markers = {
-	"package.json",
-	".git",
-}
-
 M.servers = {
-	emmet_ls = {
-		filetypes = { "html", "css", "razor" },
-	},
+	emmet_ls = {},
 	lua_ls = {},
 	gopls = {},
-	ts_ls = {
-		typescript = {
-			updateImportsOnFileMove = {
-				enabled = "always",
-			},
-			suggest = {
-				completeFunctionCalls = true,
-			},
-		},
-		javascript = {
-			updateImportsOnFileMove = {
-				enabled = "always",
-			},
-			suggest = {
-				completeFunctionCalls = true,
-			},
-		},
-	},
 	sqls = {},
 	cssls = {},
-	html = {
-		filetypes = { "html", "razor" },
-	},
+	html = {},
 }
 
 local capabilities = vim.lsp.protocol.make_client_capabilities()
 M.capabilities = require("cmp_nvim_lsp").default_capabilities(capabilities)
 
+local office_dir = vim.fs.normalize("~/Development/dataon") .. "/"
+
 M.configs = {
-	ts_ls = {
-		root_dir = function(bufnr, on_dir)
-			local name = vim.api.nvim_buf_get_name(bufnr)
-			local root = vim.fs.root(name, ts_project_markers)
-
-			if not root then
-				root = vim.fs.root(name, ts_fallback_markers)
+	-- lspconfig defaults plus razor (a list here replaces the default list).
+	emmet_ls = {
+		filetypes = {
+			"astro",
+			"css",
+			"eruby",
+			"html",
+			"htmlangular",
+			"htmldjango",
+			"javascriptreact",
+			"less",
+			"pug",
+			"razor",
+			"sass",
+			"scss",
+			"svelte",
+			"templ",
+			"typescriptreact",
+			"vue",
+		},
+	},
+	eslint = {
+		on_init = function(client)
+			if not vim.startswith((client.root_dir or "") .. "/", office_dir) then
+				return
 			end
 
-			if not root and name ~= "" then
-				root = vim.fs.dirname(name)
-			end
-
-			if root then
-				on_dir(root)
-			end
+			-- Editor only: skip loading the whole TS project (20s, 3.7 GB). The CLI still runs every rule.
+			client.settings.useESLintClass = true
+			client.settings.options = {
+				overrideConfig = {
+					parserOptions = { project = vim.NIL },
+					rules = { ["import/no-cycle"] = "off" },
+				},
+			}
 		end,
-		single_file_support = true,
+	},
+	html = {
+		filetypes = { "html", "razor" },
 	},
 }
 

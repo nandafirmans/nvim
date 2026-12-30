@@ -2,6 +2,7 @@ return {
 	{
 		-- Autocompletion
 		"hrsh7th/nvim-cmp",
+		event = "InsertEnter",
 		dependencies = {
 			"hrsh7th/cmp-nvim-lsp",
 			"hrsh7th/cmp-path",
@@ -10,6 +11,7 @@ return {
 			"saadparwaiz1/cmp_luasnip",
 			"rafamadriz/friendly-snippets",
 			"onsails/lspkind.nvim",
+			"zbirenbaum/copilot-cmp",
 		},
 		config = function()
 			local has_words_before = function()

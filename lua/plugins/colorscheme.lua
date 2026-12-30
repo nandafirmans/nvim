@@ -1,42 +1,43 @@
+-- Only tokyonight (base of core.walltheme) loads at startup; <leader>fs loads the rest.
 return {
-	{ "dracula/vim", lazy = false, priority = 1000 },
-	{ "catppuccin/nvim", lazy = false, priority = 1000 },
-	{ "sainnhe/sonokai", lazy = false, priority = 1000 },
-	{ "sickill/vim-monokai", lazy = false, priority = 1000 },
-	{ "edeneast/nightfox.nvim", lazy = false, priority = 1000 },
-	{ "Shatur/neovim-ayu", lazy = false, priority = 1000 },
-	{ "tomasr/molokai", lazy = false, priority = 1000 },
-	{ "glepnir/oceanic-material", lazy = false, priority = 1000 },
-	{ "thedenisnikulin/vim-cyberpunk", lazy = false, priority = 1000 },
-	{ "adrian5/oceanic-next-vim", lazy = false, priority = 1000 },
-	{ "nlknguyen/papercolor-theme", lazy = false, priority = 1000 },
-	{ "nonetallt/vim-neon-dark", lazy = false, priority = 1000 },
-	{ "rebelot/kanagawa.nvim", lazy = false, priority = 1000 },
-	{ "sainnhe/edge", lazy = false, priority = 1000 },
-	{ "sainnhe/gruvbox-material", lazy = false, priority = 1000 },
-	{ "luisiacc/gruvbox-baby", lazy = false, priority = 1000 },
-	{ "jacoborus/tender.vim", lazy = false, priority = 1000 },
-	{ "nyoom-engineering/oxocarbon.nvim", lazy = false, priority = 1000 },
-	{ "AhmedAbdulrahman/aylin.vim", lazy = false, priority = 1000 },
-	{ "pineapplegiant/spaceduck", lazy = false, priority = 1000 },
-	{ "jaredgorski/spacecamp", lazy = false, priority = 1000 },
-	{ "patstockwell/vim-monokai-tasty", lazy = false, priority = 1000 },
-	{ "ray-x/aurora", lazy = false, priority = 1000 },
-	{ "rmehri01/onenord.nvim", lazy = false, priority = 1000 },
-	{ "craftzdog/solarized-osaka.nvim", lazy = false, priority = 1000 },
-	{ "projekt0n/github-nvim-theme", lazy = false, priority = 1000 },
-	{ "xero/miasma.nvim", lazy = false, priority = 1000 },
-	{ "sainnhe/everforest", lazy = false, priority = 1000 },
-	{ "tiagovla/tokyodark.nvim", lazy = false, priority = 1000 },
-	{ "marko-cerovac/material.nvim", lazy = false, priority = 1000 },
-	-- { "dunstontc/vim-vscode-theme", name = "vim-vscode", lazy = false, priority = 1000 },
-	{ "bluz71/vim-nightfly-colors", name = "nightfly", lazy = false, priority = 1000 },
-	{ "bluz71/vim-moonfly-colors", name = "moonfly", lazy = false, priority = 1000 },
-	{ "rose-pine/neovim", name = "rose-pine", lazy = false, priority = 1000 },
-	{ "srcery-colors/srcery-vim", name = "srcery", lazy = false, priority = 1000 },
+	{ "dracula/vim", lazy = true, priority = 1000 },
+	{ "catppuccin/nvim", lazy = true, priority = 1000 },
+	{ "sainnhe/sonokai", lazy = true, priority = 1000 },
+	{ "sickill/vim-monokai", lazy = true, priority = 1000 },
+	{ "edeneast/nightfox.nvim", lazy = true, priority = 1000 },
+	{ "Shatur/neovim-ayu", lazy = true, priority = 1000 },
+	{ "tomasr/molokai", lazy = true, priority = 1000 },
+	{ "glepnir/oceanic-material", lazy = true, priority = 1000 },
+	{ "thedenisnikulin/vim-cyberpunk", lazy = true, priority = 1000 },
+	{ "adrian5/oceanic-next-vim", lazy = true, priority = 1000 },
+	{ "nlknguyen/papercolor-theme", lazy = true, priority = 1000 },
+	{ "nonetallt/vim-neon-dark", lazy = true, priority = 1000 },
+	{ "rebelot/kanagawa.nvim", lazy = true, priority = 1000 },
+	{ "sainnhe/edge", lazy = true, priority = 1000 },
+	{ "sainnhe/gruvbox-material", lazy = true, priority = 1000 },
+	{ "luisiacc/gruvbox-baby", lazy = true, priority = 1000 },
+	{ "jacoborus/tender.vim", lazy = true, priority = 1000 },
+	{ "nyoom-engineering/oxocarbon.nvim", lazy = true, priority = 1000 },
+	{ "AhmedAbdulrahman/aylin.vim", lazy = true, priority = 1000 },
+	{ "pineapplegiant/spaceduck", lazy = true, priority = 1000 },
+	{ "jaredgorski/spacecamp", lazy = true, priority = 1000 },
+	{ "patstockwell/vim-monokai-tasty", lazy = true, priority = 1000 },
+	{ "ray-x/aurora", lazy = true, priority = 1000 },
+	{ "rmehri01/onenord.nvim", lazy = true, priority = 1000 },
+	{ "craftzdog/solarized-osaka.nvim", lazy = true, priority = 1000 },
+	{ "projekt0n/github-nvim-theme", lazy = true, priority = 1000 },
+	{ "xero/miasma.nvim", lazy = true, priority = 1000 },
+	{ "sainnhe/everforest", lazy = true, priority = 1000 },
+	{ "tiagovla/tokyodark.nvim", lazy = true, priority = 1000 },
+	{ "marko-cerovac/material.nvim", lazy = true, priority = 1000 },
+	-- { "dunstontc/vim-vscode-theme", name = "vim-vscode", lazy = true, priority = 1000 },
+	{ "bluz71/vim-nightfly-colors", name = "nightfly", lazy = true, priority = 1000 },
+	{ "bluz71/vim-moonfly-colors", name = "moonfly", lazy = true, priority = 1000 },
+	{ "rose-pine/neovim", name = "rose-pine", lazy = true, priority = 1000 },
+	{ "srcery-colors/srcery-vim", name = "srcery", lazy = true, priority = 1000 },
 	{
 		"Mofiqul/vscode.nvim",
-		lazy = false,
+		lazy = true,
 		priority = 1000,
 		opts = {
 			transparent = false,
@@ -44,7 +45,7 @@ return {
 	},
 	{
 		"zootedb0t/citruszest.nvim",
-		lazy = false,
+		lazy = true,
 		priority = 1000,
 		opts = {
 			option = {
@@ -56,7 +57,7 @@ return {
 	},
 	{
 		"eldritch-theme/eldritch.nvim",
-		lazy = false,
+		lazy = true,
 		priority = 1000,
 		opts = {
 			transparent = true,
@@ -64,7 +65,7 @@ return {
 	},
 	{
 		"navarasu/onedark.nvim",
-		lazy = false,
+		lazy = true,
 		priority = 1000,
 		opts = {
 			style = "darker", -- Options: 'darker', 'warmer', 'cooler', 'deep', 'warm', 'light'
@@ -84,7 +85,7 @@ return {
 	},
 	{
 		"ellisonleao/gruvbox.nvim",
-		lazy = false,
+		lazy = true,
 		priority = 1000,
 		opts = {
 			transparent = true,
@@ -92,7 +93,7 @@ return {
 	},
 	{
 		"0xstepit/flow.nvim",
-		lazy = false,
+		lazy = true,
 		priority = 1000,
 		config = function()
 			require("flow").setup({
@@ -105,7 +106,7 @@ return {
 	},
 	{
 		"loctvl842/monokai-pro.nvim",
-		lazy = false,
+		lazy = true,
 		priority = 1000,
 		config = function()
 			require("monokai-pro").setup({
@@ -118,7 +119,7 @@ return {
 	},
 	{
 		"uloco/bluloco.nvim",
-		lazy = false,
+		lazy = true,
 		priority = 1000,
 		dependencies = { "rktjmp/lush.nvim" },
 		config = function()
@@ -133,15 +134,12 @@ return {
 	},
 	{
 		"AlexvZyl/nordic.nvim",
-		lazy = false,
+		lazy = true,
 		priority = 1000,
-		config = function()
-			require("nordic").load()
-		end,
 	},
 	{
 		"maxmx03/fluoromachine.nvim",
-		lazy = false,
+		lazy = true,
 		priority = 1000,
 		config = function()
 			require("fluoromachine").setup({

@@ -3,8 +3,11 @@ return {
 	{
 		"nvim-telescope/telescope.nvim",
 		branch = "0.1.x",
+		cmd = "Telescope",
 		dependencies = {
 			"nvim-lua/plenary.nvim",
+			"nvim-telescope/telescope-fzf-native.nvim",
+			"nvim-telescope/telescope-file-browser.nvim",
 			{
 				"isak102/telescope-git-file-history.nvim",
 				dependencies = {
@@ -38,7 +41,7 @@ return {
 						local tail = require("telescope.utils").path_tail(path)
 						local formated_path =
 							require("telescope.utils").transform_path({ path_display = { truncate = 3 } }, path)
-						formated_path = formated_path:gsub(tail, "")
+						formated_path = vim.endswith(formated_path, tail) and formated_path:sub(1, -#tail - 1) or ""
 						if formated_path == "" then
 							formated_path = "/"
 						end
@@ -197,6 +200,11 @@ return {
 			{
 				"<leader>fs",
 				function()
+					-- Telescope only lists loaded themes, so load the lazy ones first.
+					local themes = vim.tbl_filter(function(plugin)
+						return plugin.priority == 1000
+					end, require("lazy").plugins())
+					require("lazy").load({ plugins = themes })
 					require("telescope.builtin").colorscheme()
 				end,
 				desc = "[F]ind color[S]chemes",
@@ -224,6 +232,7 @@ return {
 	-- Fuzzy Finder Algorithm which requires local dependencies to be built. Only load if `make` is available
 	{
 		"nvim-telescope/telescope-fzf-native.nvim",
+		lazy = true,
 		build = "make",
 		cond = vim.fn.executable("make") == 1,
 	},
@@ -231,6 +240,6 @@ return {
 	-- Telescope File Browser
 	{
 		"nvim-telescope/telescope-file-browser.nvim",
-		dependencies = { "nvim-telescope/telescope.nvim", "nvim-lua/plenary.nvim" },
+		lazy = true,
 	},
 }

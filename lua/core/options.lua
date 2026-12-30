@@ -13,6 +13,7 @@ function M.setup()
   opt.history = 5000
   opt.hidden = true
   opt.swapfile = false
+  opt.undofile = true
   opt.clipboard = "unnamedplus"
   opt.guifont = "Victor Mono Nerd Font:h10"
 
