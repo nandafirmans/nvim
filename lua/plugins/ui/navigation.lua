@@ -5,9 +5,9 @@ return {
 		dependencies = { "nvim-lua/plenary.nvim" },
 		config = function()
 			local harpoon = require("harpoon")
-			local telescope_config = require("telescope.config").values
 
 			local function toggle_telescope(harpoon_files)
+				local telescope_config = require("telescope.config").values
 				local file_paths = {}
 
 				for _, item in ipairs(harpoon_files.items) do

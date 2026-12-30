@@ -3,6 +3,59 @@ return {
 		"mfussenegger/nvim-dap",
 		dependencies = {
 			"rcarriga/nvim-dap-ui",
+			"nicholasmata/nvim-dap-cs",
+			"Cliffback/netcoredbg-macOS-arm64.nvim",
+		},
+		keys = {
+			{
+				"<leader>bt",
+				function()
+					require("dap").toggle_breakpoint()
+				end,
+				desc = "DAP Toggle Breakpoint",
+			},
+			{
+				"<leader>bc",
+				function()
+					require("dap").continue()
+				end,
+				desc = "DAP Continue",
+			},
+			{
+				"<leader>bi",
+				function()
+					require("dap").step_into()
+				end,
+				desc = "DAP Step Into",
+			},
+			{
+				"<leader>bo",
+				function()
+					require("dap").step_over()
+				end,
+				desc = "DAP Step Over",
+			},
+			{
+				"<leader>bq",
+				function()
+					require("dap").terminate()
+				end,
+				desc = "DAP Terminate",
+			},
+			{
+				"<A-B>",
+				function()
+					require("dapui").open()
+				end,
+				desc = "DAP UI Open",
+			},
+			{
+				"<A-b>",
+				function()
+					require("dapui").close()
+				end,
+				desc = "DAP UI Close",
+			},
 		},
 		config = function()
 			local dap = require("dap")
@@ -20,16 +73,6 @@ return {
 				end
 			end
 
-			local function set_dap_keymaps()
-				vim.keymap.set("n", "<leader>bt", dap.toggle_breakpoint, { desc = "DAP Toggle Breakpoint" })
-				vim.keymap.set("n", "<leader>bc", dap.continue, { desc = "DAP Continue" })
-				vim.keymap.set("n", "<leader>bi", dap.step_into, { desc = "DAP Step Into" })
-				vim.keymap.set("n", "<leader>bo", dap.step_over, { desc = "DAP Step Over" })
-				vim.keymap.set("n", "<leader>bq", dap.terminate, { desc = "DAP Terminate" })
-				vim.keymap.set("n", "<A-B>", dapui.open, { desc = "DAP UI Open" })
-				vim.keymap.set("n", "<A-b>", dapui.close, { desc = "DAP UI Close" })
-			end
-
 			dapui.setup()
 
 			dap.listeners.before.attach.dapui_config = refresh_dap_ui("open")
@@ -37,9 +80,7 @@ return {
 			dap.listeners.before.event_terminated.dapui_config = refresh_dap_ui("close")
 			dap.listeners.before.event_exited.dapui_config = refresh_dap_ui("close")
 
-			set_dap_keymaps()
-
-			dap.adapters.chrome = {
+			dap.adapters["pwa-chrome"] = {
 				type = "server",
 				host = "localhost",
 				port = "${port}",
@@ -56,7 +97,7 @@ return {
 			for _, lang in ipairs(js_languages) do
 				dap.configurations[lang] = dap.configurations[lang] or {}
 				table.insert(dap.configurations[lang], {
-					type = "chrome",
+					type = "pwa-chrome",
 					request = "launch",
 					name = "Launch Chrome",
 					url = "http://localhost:3000",
@@ -64,8 +105,9 @@ return {
 					sourceMaps = true,
 				})
 				table.insert(dap.configurations[lang], {
-					type = "chrome",
+					type = "pwa-chrome",
 					request = "attach",
+					name = "Attach to Chrome (port 9222)",
 					program = "${file}",
 					cwd = vim.fn.getcwd(),
 					sourceMaps = true,
@@ -78,10 +120,12 @@ return {
 	},
 	{
 		"rcarriga/nvim-dap-ui",
+		lazy = true,
 		dependencies = { "mfussenegger/nvim-dap", "nvim-neotest/nvim-nio" },
 	},
 	{
 		"nicholasmata/nvim-dap-cs",
+		lazy = true,
 		dependencies = { "mfussenegger/nvim-dap" },
 		config = function()
 			require("dap-cs").setup()
@@ -89,12 +133,10 @@ return {
 	},
 	{
 		"Cliffback/netcoredbg-macOS-arm64.nvim",
+		cond = vim.fn.has("mac") == 1,
+		lazy = true,
 		dependencies = { "mfussenegger/nvim-dap" },
 		config = function()
-			if vim.fn.has("mac") == 0 then
-				return
-			end
-
 			require("netcoredbg-macOS-arm64").setup(require("dap"))
 		end,
 	},

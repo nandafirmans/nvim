@@ -6,7 +6,7 @@ function M.setup()
   vim.keymap.set("n", "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
   vim.keymap.set("n", "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
 
-  vim.keymap.set({ "n", "v", "i" }, "<C-s>", "<Cmd>w!<CR>")
+  vim.keymap.set({ "n", "v", "i" }, "<C-s>", "<Cmd>w<CR>")
   vim.keymap.set({ "n", "v", "i" }, "<A-s>", "<Cmd>wa<CR>")
 
   vim.keymap.set("n", "<leader>q", ":q<CR>")
@@ -19,7 +19,7 @@ function M.setup()
   vim.keymap.set({ "n", "v", "i" }, "<A-c>", "<Cmd>nohlsearch<CR>", { desc = "Clear Search" })
   vim.keymap.set("n", "<C-a>", "gg<S-v>G")
 
-  vim.keymap.set({ "n", "v" }, "<leader>d", '"_d')
+  vim.keymap.set({ "n", "v" }, "<leader>D", '"_d', { desc = "Delete Without Yank" })
   vim.keymap.set("v", "p", "P", { noremap = true, silent = true })
   vim.keymap.set("n", "<leader>bn", ":enew<CR>", { desc = "[B]uffer [N]ew" })
 

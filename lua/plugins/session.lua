@@ -37,6 +37,7 @@ return {
 			require("auto-session").setup({
 				-- Automatically restore the session for the current working directory.
 				auto_restore = true,
+				session_lens = { load_on_setup = false }, -- keeps telescope lazy
 				suppressed_dirs = { "~/", "/" },
 				pre_save_cmds = { close_alpha_if_open, close_toggleterm_buffers, "tabdo NvimTreeClose", "tabdo DiffviewClose" },
 			})
