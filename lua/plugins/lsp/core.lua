@@ -69,7 +69,15 @@ return {
 			if not require("mason-registry").is_installed("tsc") then
 				vim.cmd("MasonInstall tsc")
 			end
-			vim.lsp.config("tsc", { capabilities = lsp_util.capabilities })
+			vim.lsp.config("tsc", {
+				capabilities = lsp_util.capabilities,
+				-- The lspconfig defaults run the project's node_modules/.bin/tsc, which is unsafe in untrusted repos.
+				cmd = { vim.fn.stdpath("data") .. "/mason/bin/tsc", "--lsp", "--stdio" },
+				root_dir = function(bufnr, on_dir)
+					local lockfiles = { "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb", "bun.lock" }
+					on_dir(vim.fs.root(bufnr, { lockfiles, ".git" }) or vim.fn.getcwd())
+				end,
+			})
 			vim.lsp.enable("tsc")
 		end,
 	},
