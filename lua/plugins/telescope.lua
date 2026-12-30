@@ -2,7 +2,7 @@ return {
 	-- Fuzzy Finder (files, lsp, etc)
 	{
 		"nvim-telescope/telescope.nvim",
-		branch = "0.1.x",
+		version = "0.2.x",
 		cmd = "Telescope",
 		dependencies = {
 			"nvim-lua/plenary.nvim",
@@ -200,11 +200,6 @@ return {
 			{
 				"<leader>fs",
 				function()
-					-- Telescope only lists loaded themes, so load the lazy ones first.
-					local themes = vim.tbl_filter(function(plugin)
-						return (plugin.priority or 0) >= 999
-					end, require("lazy").plugins())
-					require("lazy").load({ plugins = themes })
 					require("telescope.builtin").colorscheme()
 				end,
 				desc = "[F]ind color[S]chemes",

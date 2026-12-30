@@ -92,7 +92,10 @@ local function load_base_theme()
 		})
 	end)
 
-	pcall(vim.cmd.colorscheme, "tokyonight-night")
+	-- Not :colorscheme, which is ignored while colors/matugen-tokyonight.lua is loading.
+	pcall(function()
+		require("tokyonight").load({ style = "night" })
+	end)
 end
 
 local function set_terminal_colors()

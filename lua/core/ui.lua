@@ -10,7 +10,7 @@ local function load_walltheme()
 	package.loaded["core.walltheme"] = nil
 	local ok, theme = pcall(require, "core.walltheme")
 	if ok and type(theme.setup) == "function" then
-		theme.setup()
+		vim.cmd.colorscheme("matugen-tokyonight")
 		pcall(function()
 			require("plugins.lualine.util").hide_lualine_buffers()
 			require("lualine").refresh({ place = { "statusline", "tabline", "winbar" } })
