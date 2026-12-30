@@ -37,7 +37,7 @@ return {
 			dashboard.button("t", "󰊄  Find Text   ", ":Telescope live_grep<CR>"),
 			dashboard.button("f", "󰍉  Find File   ", ":Telescope find_files<CR>"),
 			dashboard.button("r", "󰙰  Restore session ", ":AutoSession search<CR>"),
-			dashboard.button("q", "󰅚  Quit        ", ":qa<CR>"),
+			dashboard.button("ZZ", "󰅚  Quit        ", ":qa<CR>"),
 		}
 
 		dashboard.section.footer.val = read_fortune()
